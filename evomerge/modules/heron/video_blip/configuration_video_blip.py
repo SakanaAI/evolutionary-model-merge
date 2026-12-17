@@ -383,9 +383,9 @@ class VideoBlipConfig(PretrainedConfig):
 
         # self.text_config = CONFIG_MAPPING[text_model_type](**text_config)
         model_path = text_config["_name_or_path"]
-        print("model_path", model_path)
+        trust_remote_code = bool(kwargs.get("trust_remote_code", False))
         self.text_config = AutoConfig.from_pretrained(
-            model_path, trust_remote_code=True
+            model_path, trust_remote_code=trust_remote_code
         )
 
         self.tie_word_embeddings = self.text_config.tie_word_embeddings
